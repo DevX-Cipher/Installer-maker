@@ -66,3 +66,4 @@ jobs:
           name: ${{ steps.version.outputs.version }}
           files: |
             dist\installer-maker.exe
+            dist\installer-maker-cli.exe

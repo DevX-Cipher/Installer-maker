@@ -38,6 +38,14 @@ cl %CFLAGS% %INC% /I"%ROOT%src\maker" /Fo"%BUILD%\maker\\" /Fe"%DIST%\installer-
   "%ROOT%src\maker\maker.c" "%ROOT%src\maker\packer.c" ^
   "%ROOT%src\common\common.c" "%ROOT%src\common\config.c" "%ROOT%src\common\draw.c" ^
   "%BUILD%\maker\maker.res" /link /SUBSYSTEM:WINDOWS /INCREMENTAL:NO %LIBS% || exit /b 1
-
+  
+echo [3/3] Building Installer Maker CLI...
+if not exist "%BUILD%\cli" mkdir "%BUILD%\cli"
+cl %CFLAGS% %INC% /I"%ROOT%src\maker" /I"%ROOT%src\cli" /Fo"%BUILD%\cli\\" /Fe"%DIST%\installer-maker-cli.exe" ^
+  "%ROOT%src\cli\cli.c" "%ROOT%src\maker\packer.c" ^
+  "%ROOT%src\common\common.c" "%ROOT%src\common\config.c" ^
+  "%BUILD%\maker\maker.res" /link /SUBSYSTEM:CONSOLE /INCREMENTAL:NO %LIBS% || exit /b 1
+  
 echo.
 echo Done: %DIST%\installer-maker.exe
+echo       %DIST%\installer-maker-cli.exe
